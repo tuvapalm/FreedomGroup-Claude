@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code på Freedom Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    rgb(142, 110, 99);
+      --primary-lt: rgb(210, 140, 112);
+      --primary-dk: rgb(120, 66, 44);
+      --primary-bg: rgb(245, 238, 234);
+      --black:      rgb(17, 17, 17);
+      --grey-dark:  rgb(58, 58, 58);
+      --grey:       rgb(130, 130, 130);
+      --grey-light: rgb(236, 233, 230);
+      --white:      rgb(255, 255, 255);
+    }
+
+    body {
+      font-family: 'Onest', -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--primary-dk);
+    }
+    .nav-logo span { color: var(--black); }
+    .nav-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: var(--primary-bg);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--primary-bg);
+      padding: 80px 6% 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 56px 6%; }
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary-dk);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--grey-dark);
+      max-width: 480px;
+    }
+    .hero-visual {
+      background: var(--white);
+      border: 1px solid var(--grey-light);
+      border-radius: 8px;
+      padding: 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    .terminal-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .terminal-line { margin-bottom: 6px; color: var(--grey-dark); }
+    .terminal-line .prompt { color: var(--primary-dk); font-weight: 700; }
+    .terminal-line .cmd { color: var(--black); }
+    .terminal-line .out { color: var(--primary); }
+    .terminal-line .dim { color: var(--grey); }
+
+    /* SECTION */
+    section { padding: 72px 6%; }
+    section + section { border-top: 1px solid var(--grey-light); }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--grey-dark);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* WHAT IS SECTION */
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .what-card {
+      background: var(--primary-bg);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .what-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+    .what-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .what-card p {
+      font-size: 0.9rem;
+      color: var(--grey-dark);
+      line-height: 1.55;
+    }
+
+    /* HOW TO USE */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      border: 1px solid var(--grey-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .step {
+      padding: 32px 28px;
+      border-right: 1px solid var(--grey-light);
+    }
+    .step:last-child { border-right: none; }
+    @media (max-width: 768px) {
+      .step { border-right: none; border-bottom: 1px solid var(--grey-light); }
+      .step:last-child { border-bottom: none; }
+    }
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-dk);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 28px;
+      margin-bottom: 14px;
+    }
+    .step h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.875rem;
+      color: var(--grey-dark);
+      line-height: 1.55;
+    }
+    .step code {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary-dk);
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      margin-top: 6px;
+    }
+
+    /* EXAMPLES */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .example-card {
+      border: 1px solid var(--grey-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .example-header {
+      padding: 14px 20px;
+      background: var(--primary-bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary-dk);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .example-body { padding: 20px; }
+    .example-prompt {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--grey-dark);
+      border-left: 3px solid var(--primary-lt);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+    .example-result {
+      font-size: 0.85rem;
+      color: var(--grey);
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(160deg, var(--primary-lt) 0%, var(--primary-dk) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 72px 6%;
+      border-top: none;
+    }
+    .cta h2 { color: var(--white); margin-bottom: 16px; }
+    .cta p { color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 32px; }
+    .cta a {
+      display: inline-block;
+      background: var(--white);
+      color: var(--primary-dk);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .cta a:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--grey-light);
+      font-size: 0.8rem;
+      color: var(--grey);
+    }
+    @media (max-width: 600px) {
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Freedom<span>Group</span></div>
+  <span class="nav-badge">Intern guide · Claude Code</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">Intern resurs · Freedom Group</p>
+    <h1>Jobba smartare med <em>Claude Code</em></h1>
+    <p>En introduktion till hur vi på Freedom Group använder AI-verktyget Claude Code för att arbeta mer effektivt – oavsett om du är tekniker eller inte.</p>
+  </div>
+  <div class="hero-visual">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="terminal-line"><span class="prompt">$</span> <span class="cmd">claude</span></div>
+    <div class="terminal-line dim">Claude Code · freedom-marketing</div>
+    <div class="terminal-line">&nbsp;</div>
+    <div class="terminal-line"><span class="prompt">></span> <span class="cmd">Skriv ett välkomstmejl till ny kund</span></div>
+    <div class="terminal-line out">Hej [Namn], välkommen till Freedom Group!</div>
+    <div class="terminal-line out">Vi är glada att du valt oss som din byrå...</div>
+    <div class="terminal-line">&nbsp;</div>
+    <div class="terminal-line dim">⏎ Klar på 3 sekunder</div>
+  </div>
+</section>
+
+<!-- VAD ÄR CLAUDE CODE -->
+<section>
+  <p class="section-label">Bakgrund</p>
+  <h2>Vad är Claude Code?</h2>
+  <p class="section-lead">Claude Code är ett AI-verktyg från Anthropic som du kör direkt i terminalen eller i Claude-appen. Tänk på det som en extremt kunnig kollega som alltid är tillgänglig.</p>
+  <div class="what-grid">
+    <div class="what-card">
+      <div class="what-card-icon">✍️</div>
+      <h3>Skriver texter</h3>
+      <p>Mejl, nyhetsbrev, annonser, LinkedIn-inlägg – i rätt ton och färdiga att använda.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">🔍</div>
+      <h3>Analyserar och sammanfattar</h3>
+      <p>Läser dokument, PDF:er och webbsidor och ger dig en tydlig summering på sekunder.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">💻</div>
+      <h3>Bygger och kodar</h3>
+      <p>Skapar hemsidor, Excel-filer, presentationer och automatiseringar utan att du behöver kunna koda.</p>
+    </div>
+    <div class="what-card">
+      <div class="what-card-icon">🤝</div>
+      <h3>Förstår kontext</h3>
+      <p>Lär sig hur Freedom Group kommunicerar och anpassar alltid svaren till vår ton och våra kunder.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HUR BÖRJAR MAN -->
+<section>
+  <p class="section-label">Kom igång</p>
+  <h2>Så här börjar du</h2>
+  <p class="section-lead">Du behöver ett Claude-konto. Resten tar fem minuter.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Skapa ett konto</h3>
+      <p>Gå till claude.ai och registrera dig med din e-postadress. Gratisversionen räcker för att komma igång.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Ladda ner Claude Code</h3>
+      <p>Hämta appen till din dator. Den finns för Mac och Windows.<br><code>claude.ai/download</code></p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Öppna din arbetsyta</h3>
+      <p>Välj mappen du vill jobba i. Claude ser dina filer och förstår sammanhanget automatiskt.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Skriv din första fråga</h3>
+      <p>Det är ett samtal – skriv precis som du skulle till en kollega. Inget speciellt språk krävs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPEL -->
+<section>
+  <p class="section-label">Användningsfall</p>
+  <h2>Vad kan du använda det till?</h2>
+  <p class="section-lead">Några konkreta exempel från vår vardag på Freedom Group.</p>
+  <div class="examples-grid">
+    <div class="example-card">
+      <div class="example-header">Kundkommunikation</div>
+      <div class="example-body">
+        <p class="example-prompt">"Skriv ett mejl till en kund som frågar om att byta från Fortnox till Bflow"</p>
+        <p class="example-result">Claude skriver ett professionellt mejl i Freedom Groups ton – klart på sekunder.</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header">Marknadsföring</div>
+      <div class="example-body">
+        <p class="example-prompt">"Ge mig tre alternativa rubriker till ett LinkedIn-inlägg om Bflow"</p>
+        <p class="example-result">Tre varianter att välja mellan, alla anpassade till vår målgrupp.</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header">Dokument & rapporter</div>
+      <div class="example-body">
+        <p class="example-prompt">"Sammanfatta den här rapporten i tre punkter och förklara vad det betyder för oss"</p>
+        <p class="example-result">Ladda upp PDF:en – du får en tydlig sammanfattning direkt.</p>
+      </div>
+    </div>
+    <div class="example-card">
+      <div class="example-header">Interna verktyg</div>
+      <div class="example-body">
+        <p class="example-prompt">"Bygg en enkel hemsida om hur Claude Code fungerar"</p>
+        <p class="example-result">Du läser just nu en sida som byggdes precis på det sättet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Redo att testa?</h2>
+  <p>Har du frågor om hur du kommer igång, eller vill du se en demo? Hör av dig till Tuva.</p>
+  <a href="mailto:tuva.palm@freedomgroup.se">Kontakta Tuva</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Freedom Group · Intern resurs</span>
+  <span>Byggd med Claude Code</span>
+</footer>
+
+</body>
+</html>
